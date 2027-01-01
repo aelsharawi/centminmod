@@ -950,7 +950,7 @@ cd $INSTALLDIR
     if [[ -f /usr/local/bin/axel && $AXEL = [yY] ]]; then
       /usr/bin/axel https://github.com/centminmod/centminmod/archive/${DOWNLOAD}
     else
-      wget -c --no-check-certificate https://github.com/centminmod/centminmod/archive/${DOWNLOAD} --tries=3
+      wget -c "https://github.com/centminmod/centminmod/archive/${DOWNLOAD}" --tries=3 || exit 1
     fi
     getcmendtime=$(TZ=UTC date +%s.%N)
     rm -rf centminmod-*
